@@ -1,0 +1,29 @@
+{
+  "name": "바둑왕 되기 대작전 · 신선 할아버지의 바둑 여행",
+  "short_name": "바둑왕 대작전",
+  "description": "6살 아이와 함께하는 바둑 모험! 돌 놓기부터 활로·단수·따먹기·연결과 끊기·두 집 살기·9줄 미니 바둑 실전까지 8단계로 배우는 바둑 학습 앱.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5ECD7",
+  "theme_color": "#F5ECD7",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["games", "education"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
