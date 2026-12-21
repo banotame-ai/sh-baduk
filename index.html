@@ -90,8 +90,6 @@ body.board19 .board-wrap{max-width:min(640px, calc(var(--vh) - 300px));}
     grid-template-areas:"board top" "board bottom";align-content:start;}
   /* 가로 모드에선 높이가 승부 — 판을 화면 높이에 맞춘다 */
   .board-wrap{max-width:min(600px, calc(var(--vh) - 190px));}
-  .bubble{font-size:17px;}
-  .bubble.say{font-size:21px;}
   .q-line{font-size:20px;}
   .sage-av{flex:0 0 108px;width:108px;height:108px;}
   .btn.small{font-size:17px;padding:11px 16px;}
@@ -149,9 +147,10 @@ body.board19 .board-wrap{max-width:min(640px, calc(var(--vh) - 300px));}
   position:relative;flex:1;background:var(--panel);border:2.5px solid #e4cf9a;
   border-radius:18px;padding:12px 14px;min-height:56px;
   box-shadow:0 4px 0 #e0cd9c, 0 10px 18px var(--shadow);
-  font-size:16px;line-height:1.5;
+  font-size:19px;line-height:1.5;
 }
-.bubble.say{font-family:'BadukPen','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:19px;color:#3a2f22;}
+.bubble.say{font-family:'BadukBody','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:23px;line-height:1.5;color:#3a2f22;}
+@media (min-width:900px){.bubble{font-size:20px;}.bubble.say{font-size:25px;}}
 .bubble:before{content:"";position:absolute;left:-13px;bottom:16px;width:0;height:0;
   border:8px solid transparent;border-right-color:#e4cf9a;}
 .bubble:after{content:"";position:absolute;left:-9px;bottom:18px;width:0;height:0;
@@ -242,7 +241,7 @@ body.board19 .board-wrap{max-width:min(640px, calc(var(--vh) - 300px));}
 
 /* feedback banner */
 .feedback{border-radius:14px;padding:12px 14px;margin:10px 0;font-size:16px;display:none;
-  font-family:'BadukPen';font-weight:700;}
+  font-family:'BadukBody','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;line-height:1.45;}
 .feedback.show{display:block;animation:pop .3s;}
 .feedback.good{background:#dff5ef;border:2.5px solid var(--jade);color:var(--jade-d);}
 .feedback.bad{background:#fbe2dc;border:2.5px solid var(--cinnabar);color:#a2331f;}
@@ -266,11 +265,11 @@ body.board19 .board-wrap{max-width:min(640px, calc(var(--vh) - 300px));}
 .reward-card{background:var(--panel);border:4px solid var(--gold);border-radius:26px;
   padding:26px 22px;text-align:center;max-width:360px;box-shadow:0 16px 40px rgba(0,0,0,.4);}
 .reward-card h2{font-size:28px;margin:6px 0 6px;color:var(--cinnabar);}
-.reward-card p{font-size:17px;color:var(--ink2);margin:6px 0 16px;font-family:'BadukPen';font-weight:700;}
+.reward-card p{font-size:17px;line-height:1.5;color:var(--ink2);margin:6px 0 16px;font-family:'BadukBody','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;}
 .reward-cloud{width:130px;height:130px;margin:0 auto;}
 
-.hint-note{text-align:center;font-family:'BadukPen';font-weight:700;color:var(--jade-d);
-  font-size:16px;min-height:22px;margin-top:4px;}
+.hint-note{text-align:center;font-family:'BadukBody','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;color:var(--jade-d);
+  font-size:16px;line-height:1.45;min-height:22px;margin-top:4px;}
 .small-muted{text-align:center;color:var(--ink2);font-size:13px;margin-top:8px;}
 .build-tag{font-size:12px;color:var(--ink2);opacity:.75;margin-top:6px;font-family:'BadukRound';}
 .badge-rank{display:inline-block;background:var(--gold);color:#4a3208;font-family:'BadukRound';
@@ -368,7 +367,7 @@ body.board19 .board-wrap{max-width:min(640px, calc(var(--vh) - 300px));}
 .rs{font-size:44px;color:#e0d6bd;opacity:0;animation:starIn .5s forwards;}
 .rs.on{color:#FFC93C;text-shadow:0 3px 0 #d39a1d,0 0 18px rgba(255,201,60,.8);}
 @keyframes starIn{0%{opacity:0;transform:scale(.2) rotate(-90deg)}70%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
-#resMsg{font-size:17px;line-height:1.45;margin:6px 0 12px;font-family:'BadukPen';font-size:20px;}
+#resMsg{font-size:17px;line-height:1.45;margin:6px 0 12px;font-family:'BadukBody','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;}
 #resMsg small{font-family:'BadukBody';font-size:13px;color:var(--ink2);}
 #resBtns{display:flex;flex-direction:column;gap:8px;}
 #resBtns .btn.big{padding:14px;font-size:20px;}
@@ -403,7 +402,7 @@ body.board19 .board-wrap{max-width:min(640px, calc(var(--vh) - 300px));}
 
 /* 피드백 글씨 크게 (아이가 읽기 쉽게) */
 #s-lesson .feedback{font-size:20px;line-height:1.45;}
-#s-lesson .bubble.say{font-size:21px;}
+#s-lesson .bubble.say{font-size:25px;}
 
 /* ===== 사활 퀴즈 ===== */
 .home-grid.g4{grid-template-columns:repeat(4,1fr);}
@@ -544,7 +543,7 @@ button.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #e6d6ab;}
   .topbar .title{font-size:17px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .les-hud{flex:1 1 100%;justify-content:flex-start;margin-left:0;}
   .sage-av{flex:0 0 72px;width:72px;height:72px;}
-  #s-lesson .bubble.say{font-size:18px;}
+  #s-lesson .bubble.say{font-size:22px;}
   #s-lesson .feedback{font-size:17.5px;}
   .q-line{font-size:17.5px;}
   .boardbox{padding:8px;}
@@ -570,13 +569,13 @@ button.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #e6d6ab;}
   animation:coinUp 1s ease-out forwards;}
 @keyframes coinUp{0%{transform:translateY(16px) scale(.7);opacity:0}25%{transform:translateY(0) scale(1.1);opacity:1}100%{transform:translateY(-34px) scale(1);opacity:0}}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;max-width:min(92vw,460px);
-  background:rgba(42,35,32,.94);color:#fff;border-radius:16px;padding:11px 16px;font-family:'BadukPen';font-size:18px;line-height:1.35;text-align:center;
+  background:rgba(42,35,32,.94);color:#fff;border-radius:16px;padding:11px 16px;font-family:'BadukBody','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;line-height:1.45;text-align:center;
   box-shadow:0 8px 22px rgba(0,0,0,.35);display:none;}
 .toast.show{display:block;animation:toastIn .25s;}
 @keyframes toastIn{from{transform:translateX(-50%) scale(.9);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 .toast b{color:#ffe08a;}
 .res-coin{display:inline-block;margin-top:8px;background:#fff8e1;border:2.5px solid #E0A33E;border-radius:16px;padding:4px 14px;font-family:'BadukRound';font-size:18px;color:#8a5d10;}
-.stage-clear{margin-top:10px;background:linear-gradient(90deg,#e3f7f2,#c9f0e6,#e3f7f2);border-radius:14px;padding:9px;font-family:'BadukPen';font-size:18px;line-height:1.35;animation:pop .5s 1.1s both;}
+.stage-clear{margin-top:10px;background:linear-gradient(90deg,#e3f7f2,#c9f0e6,#e3f7f2);border-radius:14px;padding:9px;font-family:'BadukBody','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;line-height:1.45;animation:pop .5s 1.1s both;}
 
 /* 가게(바둑판 꾸미기) */
 .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:6px 0 16px;}

@@ -12,7 +12,7 @@
 ## 파일
 - `index.html` — 단일 HTML 앱 (폰트·로비 이미지 내장)
 - `manifest.webmanifest` — PWA 매니페스트 (상대 경로 `./`)
-- `sw.js` — 서비스워커 (HTML network-first, 자산 stale-while-revalidate, 캐시 `sh-baduk-2`)
+- `sw.js` — 서비스워커 (HTML network-first, 자산 stale-while-revalidate, 캐시 `sh-baduk-3`)
 - `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `lobby-hero.jpg`
 
 ## 업데이트 방법
