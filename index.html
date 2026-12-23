@@ -628,6 +628,17 @@ button.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #e6d6ab;}
 .p2-stone.b{background:radial-gradient(circle at 34% 28%,#4a4a4a,#141414);}
 .p2-stone.w{background:radial-gradient(circle at 34% 28%,#fff,#d9d2c4);border:1.5px solid #b9b0a0;}
 @media (max-width:599px){.p2-banner{font-size:18px;padding:6px 8px;}.p2-side{padding:6px;}.p2-side .p2-name{font-size:16px;}}
+
+/* 📲 앱 설치 버튼·안내 모달 */
+#pwaInstallBtn[hidden],#pwaInstallGuide[hidden]{display:none !important}
+#pwaInstallGuide{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(40,26,10,.58);}
+#pwaInstallGuide .pwa-card{width:100%;max-width:420px;max-height:calc(100% - 12px);overflow-y:auto;background:#fffaf0;border:3px solid #e0cd9c;border-radius:22px;box-shadow:0 16px 40px rgba(60,40,10,.4);padding:18px 16px calc(16px + env(safe-area-inset-bottom));text-align:left;}
+#pwaInstallGuide h2{margin:0 0 4px;font-family:'BadukRound';font-size:21px;color:#4a2f12;}
+#pwaInstallGuide .pwa-lead{margin:0 0 10px;font-size:14.5px;color:#6a5436;}
+#pwaInstallGuide h3{margin:12px 0 4px;font-family:'BadukRound';font-size:16px;color:#8a5a1e;}
+#pwaInstallGuide ol{margin:0;padding-left:22px;font-size:15px;line-height:1.75;color:#3d2a14;}
+#pwaInstallGuide b{color:#8a4b00;}
+#pwaInstallGuide .pwa-close{width:100%;margin-top:14px;min-height:46px;border:2px solid #d9a441;border-radius:16px;background:linear-gradient(180deg,#ffe9a8,#f7c94f);color:#4a2f12;font-family:'BadukRound';font-size:16px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -673,6 +684,7 @@ button.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #e6d6ab;}
           <button class="chip" id="chipAid" onclick="toggleAid()"></button>
           <button class="chip" id="chipOpen" onclick="toggleOpenAll()"></button>
           <button class="chip" id="btnReset" onclick="resetProgress()">🔄 처음부터 다시</button>
+          <button class="chip" id="pwaInstallBtn" type="button" hidden aria-label="앱 설치">📲<span id="pwaInstallLbl"> 설치 방법</span></button>
         </div>
         <div class="build-tag" style="text-align:center">v13.1 · 8단계 바둑 여행 · 기보·CPU 3단계·2P · <span id="vpTag"></span></div>
       </div>
@@ -1089,6 +1101,27 @@ button.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #e6d6ab;}
     <div id="resArt"></div>
     <div id="resMsg"></div>
     <div id="resBtns"></div>
+  </div>
+</div>
+
+<!-- 📲 앱 설치 안내 모달 -->
+<div id="pwaInstallGuide" hidden>
+  <div class="pwa-card" role="dialog" aria-modal="true" aria-label="홈 화면에 앱 설치하기">
+    <h2>📲 홈 화면에 앱 설치하기</h2>
+    <p class="pwa-lead">홈 화면에 설치하면 앱처럼 전체 화면으로 열려요!</p>
+    <h3>삼성 인터넷 브라우저</h3>
+    <ol>
+      <li>오른쪽 아래 <b>≡ 메뉴</b>를 눌러요.</li>
+      <li><b>현재 페이지 추가</b>를 눌러요.</li>
+      <li><b>홈 화면</b>을 골라 <b>추가</b>하면 끝!</li>
+    </ol>
+    <h3>크롬(Chrome) 브라우저</h3>
+    <ol>
+      <li>주소창 오른쪽 <b>⋮ 메뉴</b>를 눌러요.</li>
+      <li><b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 눌러요.</li>
+      <li><b>설치</b>를 누르면 앱처럼 열려요!</li>
+    </ol>
+    <button class="pwa-close" type="button" data-pwa-close>알겠어요</button>
   </div>
 </div>
 
@@ -3817,6 +3850,49 @@ if(!TTS)document.querySelectorAll('.spk').forEach(e=>{e.style.display='none';});
       try{navigator.serviceWorker.register('./sw.js').catch(function(){});}catch(e){}
     });
   }catch(e){}
+})();
+
+/* 📲 PWA: 앱 설치 버튼 (크롬 원탭 설치 · 삼성 인터넷은 안내 모달) */
+(function(){
+  var btn=document.getElementById('pwaInstallBtn');
+  var guide=document.getElementById('pwaInstallGuide');
+  var lbl=document.getElementById('pwaInstallLbl');
+  if(!btn)return;
+  var deferred=null;
+  function isStandalone(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;}
+  function canInstallHere(){
+    if(isStandalone())return false;
+    try{if(window.top!==window.self)return false;}catch(e){return false;} /* 피클 미니앱 등 프레임 안 */
+    if(location.protocol!=='https:'&&location.protocol!=='http:')return false; /* pickle:// 등 */
+    if(location.hostname==='localhost'||location.hostname==='127.0.0.1')return true;
+    return /(^|\.)github\.io$/.test(location.hostname); /* GitHub Pages에 배포된 주소에서만 */
+  }
+  function refresh(){
+    if(!canInstallHere()){btn.hidden=true;if(guide)guide.hidden=true;return;}
+    if(lbl)lbl.textContent=deferred?' 앱 설치':' 설치 방법';
+    btn.hidden=false;
+  }
+  function openGuide(){if(guide)guide.hidden=false;}
+  function closeGuide(){if(guide)guide.hidden=true;}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;refresh();});
+  window.addEventListener('appinstalled',function(){deferred=null;btn.hidden=true;if(guide)guide.hidden=true;});
+  btn.addEventListener('click',function(){
+    if(deferred){
+      var ev=deferred;deferred=null;
+      try{
+        ev.prompt();
+        if(ev.userChoice&&ev.userChoice.then){ev.userChoice.then(function(c){if(c&&c.outcome==='accepted')btn.hidden=true;else refresh();});}else{btn.hidden=true;}
+      }catch(err){openGuide();}
+      refresh();
+    }else{openGuide();}
+  });
+  if(guide){
+    guide.addEventListener('click',function(e){if(e.target===guide)closeGuide();});
+    var closers=guide.querySelectorAll('[data-pwa-close]');
+    for(var i=0;i<closers.length;i++)closers[i].addEventListener('click',closeGuide);
+  }
+  if(window.matchMedia){try{window.matchMedia('(display-mode: standalone)').addEventListener('change',refresh);}catch(e){}}
+  refresh();
 })();
 </script>
 </body>

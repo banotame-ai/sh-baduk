@@ -5,7 +5,7 @@
    - 설치 즉시 skipWaiting + clients.claim. */
 'use strict';
 
-const CACHE_NAME = 'sh-baduk-4';
+const CACHE_NAME = 'sh-baduk-5';
 const PRECACHE = [
   './',
   './index.html',
